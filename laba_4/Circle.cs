@@ -79,6 +79,12 @@ namespace laba_3._1
             return $"CIRCLE {Radius} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
         }
 
+        public override void WriteToTreeView(TreeNode parent)
+        {
+            TreeNode circleNode = new TreeNode("Circle");
+            parent.Nodes.Add(circleNode);
+        }
+
     }
     public class Rectangle : Shape
     {
@@ -145,6 +151,12 @@ namespace laba_3._1
         public override string Serialize()
         {
             return $"RECTANGLE {Width} {Height} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
+        }
+
+        public override void WriteToTreeView(TreeNode parent)
+        {
+            TreeNode rectangleNode = new TreeNode("Rectangle");
+            parent.Nodes.Add(rectangleNode);
         }
     }
     public class Triangle : Shape
@@ -226,6 +238,11 @@ namespace laba_3._1
         public override string Serialize()
         {
             return $"TRIANGLE {lenght} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
+        }
+        public override void WriteToTreeView(TreeNode parent)
+        {
+            TreeNode triangleNode = new TreeNode("Triangle");
+            parent.Nodes.Add(triangleNode);
         }
     }
 }

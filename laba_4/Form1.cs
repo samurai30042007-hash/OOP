@@ -12,6 +12,7 @@ namespace laba_3._1
         public Form1()
         {
             InitializeComponent();
+            this.KeyPreview = true;
 
             workArea = new RectangleF(
                treeView1.Width,
@@ -34,14 +35,11 @@ namespace laba_3._1
             {
                 Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
                 _storage = new(_deserelisator.Deserialize(), _rigestry1);
-                Invalidate();
+                MyInvalidate();
             }
             _storage.IsSelectChange += ChangeSelectedStatus;
         }
-        private void ChangeSelectedStatus()
-        {
-            Invalidate();
-        }
+        
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -52,9 +50,10 @@ namespace laba_3._1
                     _choosenShape[^2] = e.X.ToString();
                     _choosenShape[^1] = e.Y.ToString();
                     _storage.AddShape(_choosenShape, workArea);
+                    
                 }
             }
-            Invalidate();
+            
 
         }
 
@@ -113,26 +112,26 @@ namespace laba_3._1
                         if (dialog.ShowDialog() == DialogResult.OK)
                         {
                             _storage.ChangeSelectedColor(dialog.Color);
-                            Invalidate();
+                            MyInvalidate();
                         }
                         break;
                     }
                 case Keys.G:
                     {
                         _storage.MakeGroup();
-                        Invalidate();
+                        MyInvalidate();
                         break;
                     }
                 case Keys.U:
                     {
                         _storage.UnGroupe();
-                        Invalidate();
+                        MyInvalidate();
                         break;
                     }
 
 
             }
-            Invalidate();
+            MyInvalidate();
 
         }
 
@@ -190,6 +189,26 @@ namespace laba_3._1
             {
                 File.WriteAllText(dialog.FileName, _storage.Serialize());
             }
+        }
+        private void UpdateTreeView()
+        {
+            treeView1.Nodes.Clear();
+            TreeNode rootNode = new TreeNode("Shapes");
+            treeView1.Nodes.Add(rootNode);
+            foreach (var shape in _storage.Shapes)
+            {
+
+                shape.WriteToTreeView(treeView1.Nodes[0]);
+            }
+        }
+        private void ChangeSelectedStatus()
+        {
+            MyInvalidate();
+        }
+        private void MyInvalidate()
+        {
+            UpdateTreeView();
+            Invalidate();
         }
     }
 }

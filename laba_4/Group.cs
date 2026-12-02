@@ -134,8 +134,17 @@ namespace laba_3._1
                 serializedGroup += shape.Serialize();
             }
             return serializedGroup;
-        } 
-    
+        }
+        public override void WriteToTreeView(TreeNode parent)
+        {
+            TreeNode groupNode = new("GROUP");
+            parent.Nodes.Add(groupNode);
+            foreach (var shape in _shapes)
+            {
+                shape.WriteToTreeView(groupNode);
+            }
+        }
+
         private List<Shape> _shapes;
     }
 }

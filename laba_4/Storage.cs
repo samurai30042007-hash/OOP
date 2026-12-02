@@ -7,6 +7,7 @@ namespace laba_3._1
     public class Storage
     {
         public event Action? IsSelectChange;
+        public IReadOnlyList<Shape> Shapes => _shapes.AsReadOnly();
         Rigestry _rigestry;
         public Storage(Rigestry rigestry)
         {
