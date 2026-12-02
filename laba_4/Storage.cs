@@ -6,6 +6,7 @@ namespace laba_3._1
 {
     public class Storage
     {
+        public event Action? IsSelectChange;
         Rigestry _rigestry;
         public Storage(Rigestry rigestry)
         {
@@ -46,6 +47,7 @@ namespace laba_3._1
                     break;
                 }
             }
+            IsSelectChange?.Invoke();
             return isShapeFound;
         }
         public void RemoveSelectedShapes()

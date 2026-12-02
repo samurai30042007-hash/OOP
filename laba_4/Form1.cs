@@ -7,6 +7,7 @@ namespace laba_3._1
         private const int ResizeStep = 10;
         RectangleF workArea;
 
+
         private string[] _choosenShape = ["CIRCLE", "25", "0", "0"];
         public Form1()
         {
@@ -34,8 +35,12 @@ namespace laba_3._1
                 _storage = new(_deserelisator.Deserialize(), _rigestry1);
                 Invalidate();
             }
+            _storage.IsSelectChange += ChangeSelectedStatus;
         }
-
+        private void ChangeSelectedStatus()
+        {
+            Invalidate();
+        }
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
