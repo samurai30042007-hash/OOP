@@ -83,6 +83,7 @@ namespace laba_3._1
         {
             TreeNode circleNode = new TreeNode("Circle");
             parent.Nodes.Add(circleNode);
+            circleNode.Tag = this;
         }
 
     }
@@ -157,6 +158,7 @@ namespace laba_3._1
         {
             TreeNode rectangleNode = new TreeNode("Rectangle");
             parent.Nodes.Add(rectangleNode);
+            rectangleNode.Tag = this;
         }
     }
     public class Triangle : Shape
@@ -243,6 +245,7 @@ namespace laba_3._1
         {
             TreeNode triangleNode = new TreeNode("Triangle");
             parent.Nodes.Add(triangleNode);
+            triangleNode.Tag = this;
         }
     }
 }

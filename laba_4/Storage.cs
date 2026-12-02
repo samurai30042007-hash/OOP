@@ -7,6 +7,7 @@ namespace laba_3._1
     public class Storage
     {
         public event Action? IsSelectChange;
+        public event Action? IsUpdateStorage;
         public IReadOnlyList<Shape> Shapes => _shapes.AsReadOnly();
         Rigestry _rigestry;
         public Storage(Rigestry rigestry)
@@ -26,6 +27,7 @@ namespace laba_3._1
             
             if(shape is not null && workArea.Contains(shape!.Bounds))
                 _shapes.Add(shape);
+            IsUpdateStorage?.Invoke();
         }
         public bool SelectShape(int x, int y, bool isPressCtrl)
         {
@@ -55,6 +57,7 @@ namespace laba_3._1
         public void RemoveSelectedShapes()
         {
             _shapes.RemoveAll(shape => shape.IsSelect);
+            IsUpdateStorage?.Invoke();
         }
         public void DrawAll(Graphics graphics)
         {
@@ -134,6 +137,7 @@ namespace laba_3._1
                 group.ChangeSelect(true);
                 _shapes.RemoveAll(shape => shape.IsSelect);
                 _shapes.Add(group);
+                IsUpdateStorage?.Invoke();
             }
         }
 
@@ -150,6 +154,7 @@ namespace laba_3._1
             }
 
             _shapes.RemoveAll(shape => groups.Contains(shape));
+            IsUpdateStorage?.Invoke();
         }
         public string Serialize()
         {

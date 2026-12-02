@@ -17,7 +17,7 @@ namespace laba_3._1
             workArea = new RectangleF(
                treeView1.Width,
                menuStrip1.Bottom,
-               ClientSize.Width,
+               ClientSize.Width - treeView1.Right,
                ClientSize.Height - menuStrip1.Bottom
            );
            
@@ -35,9 +35,10 @@ namespace laba_3._1
             {
                 Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
                 _storage = new(_deserelisator.Deserialize(), _rigestry1);
-                MyInvalidate();
+                Invalidate();
             }
             _storage.IsSelectChange += ChangeSelectedStatus;
+            _storage.IsUpdateStorage += UpdateTreeView;
         }
         
         private void Form1_MouseDown(object sender, MouseEventArgs e)
@@ -50,7 +51,8 @@ namespace laba_3._1
                     _choosenShape[^2] = e.X.ToString();
                     _choosenShape[^1] = e.Y.ToString();
                     _storage.AddShape(_choosenShape, workArea);
-                    MyInvalidate();
+                    Invalidate();
+
 
                 }
             }
@@ -113,26 +115,26 @@ namespace laba_3._1
                         if (dialog.ShowDialog() == DialogResult.OK)
                         {
                             _storage.ChangeSelectedColor(dialog.Color);
-                            MyInvalidate();
+                            Invalidate();
                         }
                         break;
                     }
                 case Keys.G:
                     {
                         _storage.MakeGroup();
-                        MyInvalidate();
+                        Invalidate();
                         break;
                     }
                 case Keys.U:
                     {
                         _storage.UnGroupe();
-                        MyInvalidate();
+                        Invalidate();
                         break;
                     }
 
 
             }
-            MyInvalidate();
+            Invalidate();
 
         }
 
@@ -162,7 +164,7 @@ namespace laba_3._1
             workArea = new RectangleF(
                treeView1.Width,
                menuStrip1.Bottom,
-               ClientSize.Width,
+               ClientSize.Width - treeView1.Right,
                ClientSize.Height - menuStrip1.Bottom
            );
         }
@@ -204,12 +206,8 @@ namespace laba_3._1
         }
         private void ChangeSelectedStatus()
         {
-            MyInvalidate();
-        }
-        private void MyInvalidate()
-        {
-            UpdateTreeView();
             Invalidate();
         }
+        
     }
 }

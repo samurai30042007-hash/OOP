@@ -139,6 +139,7 @@ namespace laba_3._1
         {
             TreeNode groupNode = new("GROUP");
             parent.Nodes.Add(groupNode);
+            groupNode.Tag = this;
             foreach (var shape in _shapes)
             {
                 shape.WriteToTreeView(groupNode);
