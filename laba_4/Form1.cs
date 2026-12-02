@@ -204,7 +204,7 @@ namespace laba_3._1
             {
                 if (node.Tag is Shape shape)
                 {
-                    node.BackColor = shape.IsSelect ? Color.LightBlue : Color.White;
+                    shape.ChangeColorTreeView(node);
                 }
             }
             Invalidate();

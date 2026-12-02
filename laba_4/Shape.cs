@@ -58,5 +58,12 @@ namespace laba_3._1
         {
             return this == shape;
         }
+        virtual public void ChangeColorTreeView(TreeNode node)
+        {
+            if (node.Tag == this)
+            {
+                node.BackColor = IsSelect ? Color.LightBlue : Color.White;
+            }
+        }
     }
 }

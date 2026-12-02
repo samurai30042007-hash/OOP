@@ -160,6 +160,20 @@ namespace laba_3._1
             }
             return false;
         }
+        public override void ChangeColorTreeView(TreeNode node)
+        {
+            if (node.Tag == this)
+            {
+                node.BackColor = IsSelect ? Color.LightBlue : Color.White;
+            }
+            foreach (var shape in _shapes)
+            {
+                foreach (TreeNode childNode in node.Nodes)
+                {
+                    shape.ChangeColorTreeView(childNode);
+                }
+            }
+        }
 
         private List<Shape> _shapes;
     }

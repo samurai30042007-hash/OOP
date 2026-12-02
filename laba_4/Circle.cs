@@ -84,7 +84,6 @@ namespace laba_3._1
             TreeNode circleNode = new TreeNode("Circle");
             parent.Nodes.Add(circleNode);
             circleNode.Tag = this;
-            circleNode.BackColor = IsSelect ? Color.LightBlue : Color.White;
         }
 
     }
