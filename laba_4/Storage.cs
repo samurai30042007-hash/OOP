@@ -44,10 +44,11 @@ namespace laba_3._1
                 {
                     isShapeFound = true;
                     shape.ChangeSelect();
+                    IsSelectChange?.Invoke();
                     break;
                 }
             }
-            IsSelectChange?.Invoke();
+
             return isShapeFound;
         }
         public void RemoveSelectedShapes()
