@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Permissions;
 using System.Text;
 
 namespace laba_3._1
@@ -47,9 +48,9 @@ namespace laba_3._1
                 {
                     isShapeFound = true;
                     shape.ChangeSelect();
-                    IsSelectChange?.Invoke();
                     break;
                 }
+                IsSelectChange?.Invoke();
             }
 
             return isShapeFound;
@@ -166,6 +167,25 @@ namespace laba_3._1
             }
 
             return serializedData;
+        }
+
+        public bool SelectShape(Shape shape, bool isPressCtrl)
+        {
+            bool isShapeFound = false;
+            if (!isPressCtrl)
+            {
+                foreach (var s in _shapes)
+                {
+                    s.ChangeSelect(false);
+                }
+            }
+            if (_shapes.Contains(shape))
+            {
+                isShapeFound = true;
+                shape.ChangeSelect();
+            }
+            IsSelectChange?.Invoke();
+            return isShapeFound ? true : throw new InvalidOperationException("Shape not found");
         }
         private List<Shape> _shapes;    
     }

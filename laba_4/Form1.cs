@@ -20,7 +20,7 @@ namespace laba_3._1
                ClientSize.Width - treeView1.Right,
                ClientSize.Height - menuStrip1.Bottom
            );
-           
+
             Rigestry _rigestry1 = new(new Dictionary<string, IFabric>{
             { "CIRCLE", new FabricCircle() },
             { "RECTANGLE", new FabricRectangle() },
@@ -29,7 +29,7 @@ namespace laba_3._1
             string? shapesData = LoadShapesFromFile();
             if (shapesData is null)
             {
-                _storage = new Storage(_rigestry1   );
+                _storage = new Storage(_rigestry1);
             }
             else
             {
@@ -39,8 +39,9 @@ namespace laba_3._1
             }
             _storage.IsSelectChange += ChangeSelectedStatus;
             _storage.IsUpdateStorage += UpdateTreeView;
+            UpdateTreeView();
         }
-        
+
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -56,7 +57,7 @@ namespace laba_3._1
 
                 }
             }
-            
+
 
         }
 
@@ -184,14 +185,7 @@ namespace laba_3._1
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            using SaveFileDialog dialog = new();
 
-            dialog.Filter = "Текстовые файлы (*.txt)|*.txt";
-
-            if (dialog.ShowDialog() == DialogResult.OK)
-            {
-                File.WriteAllText(dialog.FileName, _storage.Serialize());
-            }
         }
         private void UpdateTreeView()
         {
@@ -208,6 +202,27 @@ namespace laba_3._1
         {
             Invalidate();
         }
-        
+
+        private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            if (e.Node?.Tag is Shape selectedShape)
+            {
+                _storage.SelectShape(selectedShape, Control.ModifierKeys == Keys.Control);
+                Invalidate();
+            }
+        }
+
+
+        private void CToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using SaveFileDialog dialog = new();
+
+            dialog.Filter = "Текстовые файлы (*.txt)|*.txt";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                File.WriteAllText(dialog.FileName, _storage.Serialize());
+            }
+        }
     }
 }

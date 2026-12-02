@@ -32,6 +32,7 @@
             кРУГToolStripMenuItem = new ToolStripMenuItem();
             пРЯМОУГОЛЬНИКToolStripMenuItem = new ToolStripMenuItem();
             тРЕУГОЛЬНИКToolStripMenuItem = new ToolStripMenuItem();
+            загрузитьToolStripMenuItem = new ToolStripMenuItem();
             treeView1 = new TreeView();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -39,7 +40,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { кРУГToolStripMenuItem, пРЯМОУГОЛЬНИКToolStripMenuItem, тРЕУГОЛЬНИКToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { кРУГToolStripMenuItem, пРЯМОУГОЛЬНИКToolStripMenuItem, тРЕУГОЛЬНИКToolStripMenuItem, загрузитьToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 28);
@@ -67,6 +68,13 @@
             тРЕУГОЛЬНИКToolStripMenuItem.Text = "ТРЕУГОЛЬНИК";
             тРЕУГОЛЬНИКToolStripMenuItem.Click += тРЕУГОЛЬНИКToolStripMenuItem_Click;
             // 
+            // загрузитьToolStripMenuItem
+            // 
+            загрузитьToolStripMenuItem.Name = "загрузитьToolStripMenuItem";
+            загрузитьToolStripMenuItem.Size = new Size(97, 24);
+            загрузитьToolStripMenuItem.Text = "Сохранить";
+            загрузитьToolStripMenuItem.Click += CToolStripMenuItem_Click;
+            // 
             // treeView1
             // 
             treeView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
@@ -74,6 +82,7 @@
             treeView1.Name = "treeView1";
             treeView1.Size = new Size(136, 420);
             treeView1.TabIndex = 1;
+            treeView1.AfterSelect += treeView1_AfterSelect;
             // 
             // Form1
             // 
@@ -103,5 +112,6 @@
         private ToolStripMenuItem пРЯМОУГОЛЬНИКToolStripMenuItem;
         private ToolStripMenuItem тРЕУГОЛЬНИКToolStripMenuItem;
         private TreeView treeView1;
+        private ToolStripMenuItem загрузитьToolStripMenuItem;
     }
 }
