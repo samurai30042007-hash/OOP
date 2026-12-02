@@ -72,7 +72,7 @@
             treeView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             treeView1.Location = new Point(0, 31);
             treeView1.Name = "treeView1";
-            treeView1.Size = new Size(104, 420);
+            treeView1.Size = new Size(136, 420);
             treeView1.TabIndex = 1;
             // 
             // Form1

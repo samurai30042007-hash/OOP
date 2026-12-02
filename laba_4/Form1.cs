@@ -50,7 +50,8 @@ namespace laba_3._1
                     _choosenShape[^2] = e.X.ToString();
                     _choosenShape[^1] = e.Y.ToString();
                     _storage.AddShape(_choosenShape, workArea);
-                    
+                    MyInvalidate();
+
                 }
             }
             
