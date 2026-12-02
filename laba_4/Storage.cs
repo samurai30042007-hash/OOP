@@ -50,8 +50,9 @@ namespace laba_3._1
                     shape.ChangeSelect();
                     break;
                 }
-                IsSelectChange?.Invoke();
+                
             }
+            IsSelectChange?.Invoke();
 
             return isShapeFound;
         }
@@ -171,7 +172,7 @@ namespace laba_3._1
 
         public bool SelectShape(Shape shape, bool isPressCtrl)
         {
-            bool isShapeFound = false;
+            Shape isShapeFound = MyContain(shape) ?? throw new InvalidOperationException("Shape not found in storage.");
             if (!isPressCtrl)
             {
                 foreach (var s in _shapes)
@@ -179,13 +180,22 @@ namespace laba_3._1
                     s.ChangeSelect(false);
                 }
             }
-            if (_shapes.Contains(shape))
-            {
-                isShapeFound = true;
-                shape.ChangeSelect();
-            }
+
+            isShapeFound.ChangeSelect();
+            
             IsSelectChange?.Invoke();
-            return isShapeFound ? true : throw new InvalidOperationException("Shape not found");
+            return true;
+        }
+        private Shape MyContain(Shape shape)
+        {
+            foreach (var s in _shapes)
+            {
+                if (s.HaveI(shape))
+                {
+                    return s;
+                }
+            }
+            return null;   
         }
         private List<Shape> _shapes;    
     }

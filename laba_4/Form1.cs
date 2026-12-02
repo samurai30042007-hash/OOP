@@ -200,18 +200,15 @@ namespace laba_3._1
         }
         private void ChangeSelectedStatus()
         {
+            foreach (TreeNode node in treeView1.Nodes[0].Nodes)
+            {
+                if (node.Tag is Shape shape)
+                {
+                    node.BackColor = shape.IsSelect ? Color.LightBlue : Color.White;
+                }
+            }
             Invalidate();
         }
-
-        private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
-        {
-            if (e.Node?.Tag is Shape selectedShape)
-            {
-                _storage.SelectShape(selectedShape, Control.ModifierKeys == Keys.Control);
-                Invalidate();
-            }
-        }
-
 
         private void CToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -222,6 +219,15 @@ namespace laba_3._1
             if (dialog.ShowDialog() == DialogResult.OK)
             {
                 File.WriteAllText(dialog.FileName, _storage.Serialize());
+            }
+        }
+
+        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Node?.Tag is Shape selectedShape)
+            {
+                _storage.SelectShape(selectedShape, Control.ModifierKeys == Keys.Control);
+                Invalidate();
             }
         }
     }

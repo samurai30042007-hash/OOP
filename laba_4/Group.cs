@@ -145,6 +145,21 @@ namespace laba_3._1
                 shape.WriteToTreeView(groupNode);
             }
         }
+        public override bool HaveI(Shape shape)
+        {
+            if (this == shape)
+            {
+                return true;
+            }
+            foreach (var s in _shapes)
+            {
+                if (s.HaveI(shape))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
 
         private List<Shape> _shapes;
     }

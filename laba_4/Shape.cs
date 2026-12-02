@@ -54,5 +54,9 @@ namespace laba_3._1
         }
         public abstract string Serialize();
         public abstract void WriteToTreeView(TreeNode parent);
+        public virtual bool HaveI(Shape shape)
+        {
+            return this == shape;
+        }
     }
 }
