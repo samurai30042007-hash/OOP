@@ -32,6 +32,7 @@
             кРУГToolStripMenuItem = new ToolStripMenuItem();
             пРЯМОУГОЛЬНИКToolStripMenuItem = new ToolStripMenuItem();
             тРЕУГОЛЬНИКToolStripMenuItem = new ToolStripMenuItem();
+            treeView1 = new TreeView();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -66,11 +67,20 @@
             тРЕУГОЛЬНИКToolStripMenuItem.Text = "ТРЕУГОЛЬНИК";
             тРЕУГОЛЬНИКToolStripMenuItem.Click += тРЕУГОЛЬНИКToolStripMenuItem_Click;
             // 
+            // treeView1
+            // 
+            treeView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            treeView1.Location = new Point(0, 31);
+            treeView1.Name = "treeView1";
+            treeView1.Size = new Size(104, 420);
+            treeView1.TabIndex = 1;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(treeView1);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
@@ -92,5 +102,6 @@
         private ToolStripMenuItem кРУГToolStripMenuItem;
         private ToolStripMenuItem пРЯМОУГОЛЬНИКToolStripMenuItem;
         private ToolStripMenuItem тРЕУГОЛЬНИКToolStripMenuItem;
+        private TreeView treeView1;
     }
 }

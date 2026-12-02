@@ -14,11 +14,12 @@ namespace laba_3._1
             InitializeComponent();
 
             workArea = new RectangleF(
-               0,
+               treeView1.Width,
                menuStrip1.Bottom,
                ClientSize.Width,
                ClientSize.Height - menuStrip1.Bottom
            );
+           
             Rigestry _rigestry1 = new(new Dictionary<string, IFabric>{
             { "CIRCLE", new FabricCircle() },
             { "RECTANGLE", new FabricRectangle() },
@@ -159,7 +160,7 @@ namespace laba_3._1
         private void Form1_Resize(object sender, EventArgs e)
         {
             workArea = new RectangleF(
-               0,
+               treeView1.Width,
                menuStrip1.Bottom,
                ClientSize.Width,
                ClientSize.Height - menuStrip1.Bottom
