@@ -19,7 +19,7 @@ namespace laba_3._1
         {
             using (Pen arrowPen = new Pen(Color.Black, 2))
             {
-                AdjustableArrowCap bigArrow = new AdjustableArrowCap(5, 5, true);
+                using AdjustableArrowCap bigArrow = new AdjustableArrowCap(5, 5, true);
                 arrowPen.CustomEndCap = bigArrow;
 
                 PointF sourceCenter = new PointF(Source.Bounds.Left + Source.Bounds.Width / 2, Source.Bounds.Top + Source.Bounds.Height / 2);

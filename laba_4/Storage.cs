@@ -41,6 +41,7 @@ namespace laba_3._1
                 foreach (var shape in _shapes)
                 {
                     shape.ChangeSelect(false);
+                    _orderSelectedShapes.Remove(shape);
                 }
             }
             for (int i = _shapes.Count - 1; i >= 0; i--)
@@ -51,6 +52,14 @@ namespace laba_3._1
                 {
                     isShapeFound = true;
                     shape.ChangeSelect();
+                    if (shape.IsSelect)
+                    {
+                        _orderSelectedShapes.Add(shape);
+                    }
+                    else
+                    {
+                        _orderSelectedShapes.Remove(shape);
+                    }
                     break;
                 }
                 
@@ -180,18 +189,7 @@ namespace laba_3._1
         public bool SelectShape(Shape shape, bool isPressCtrl)
         {
             Shape isShapeFound = MyContain(shape) ?? throw new InvalidOperationException("Shape not found in storage.");
-            if (!isPressCtrl)
-            {
-                foreach (var s in _shapes)
-                {
-                    s.ChangeSelect(false);
-                }
-            }
-
-            isShapeFound.ChangeSelect();
-            
-            IsSelectChange?.Invoke();
-            return true;
+            return SelectShape((int)(isShapeFound.Bounds.Left + isShapeFound.Bounds.Width / 2), (int)(isShapeFound.Bounds.Top + isShapeFound.Bounds.Height / 2), isPressCtrl);
         }
         private Shape? MyContain(Shape shape)
         {
@@ -206,9 +204,13 @@ namespace laba_3._1
         }
         public void CreateArrow()
         {
-            Arrow arrow = new Arrow(_shapes[0], _shapes[1]);
-            _arrows.Add(arrow);
+            if (_orderSelectedShapes.Count == 2)
+            {
+                Arrow arrow = new Arrow(_orderSelectedShapes[0], _orderSelectedShapes[1]);
+                _arrows.Add(arrow);
+            }
         }
+        private List<Shape> _orderSelectedShapes = new();
         private List<Arrow> _arrows;
         private List<Shape> _shapes;    
     }
