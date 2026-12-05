@@ -15,11 +15,14 @@ namespace laba_3._1
         {
             _rigestry = rigestry;
             _shapes = new();
+            _arrows = new();
         }
-        public Storage(List<Shape> circles, Rigestry rigestry)
+        public Storage(List<Shape> circles, Rigestry rigestry, List<Arrow> arrows)
         {
             _shapes = new(circles);
             _rigestry = rigestry;
+            _arrows = new(arrows);
+
         }
         
         public void AddShape(string[] choosenShapeOptions, RectangleF workArea)
@@ -67,6 +70,10 @@ namespace laba_3._1
             {
                 shape.Draw(graphics);
             }
+            foreach (var arrow in _arrows)
+            {
+                arrow.Draw(graphics);
+            }   
         }
         public void MoveSelectedShapes(int dx, int dy, RectangleF workArea)
         {
@@ -186,7 +193,7 @@ namespace laba_3._1
             IsSelectChange?.Invoke();
             return true;
         }
-        private Shape MyContain(Shape shape)
+        private Shape? MyContain(Shape shape)
         {
             foreach (var s in _shapes)
             {
@@ -197,6 +204,12 @@ namespace laba_3._1
             }
             return null;   
         }
+        public void CreateArrow()
+        {
+            Arrow arrow = new Arrow(_shapes[0], _shapes[1]);
+            _arrows.Add(arrow);
+        }
+        private List<Arrow> _arrows;
         private List<Shape> _shapes;    
     }
 }

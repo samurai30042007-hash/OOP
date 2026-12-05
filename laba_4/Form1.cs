@@ -34,7 +34,7 @@ namespace laba_3._1
             else
             {
                 Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
-                _storage = new(_deserelisator.Deserialize(), _rigestry1);
+                _storage = new Storage(_deserelisator.Deserialize(), _rigestry1, new List<Arrow>());
                 Invalidate();
             }
             _storage.IsSelectChange += ChangeSelectedStatus;
@@ -132,6 +132,12 @@ namespace laba_3._1
                         Invalidate();
                         break;
                     }
+                case Keys.A:
+                    {
+                        _storage.CreateArrow();
+                        Invalidate();
+                        break;
+                    }
 
 
             }
@@ -197,6 +203,7 @@ namespace laba_3._1
 
                 shape.WriteToTreeView(treeView1.Nodes[0]);
             }
+            ChangeSelectedStatus();
         }
         private void ChangeSelectedStatus()
         {
