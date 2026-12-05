@@ -30,11 +30,11 @@
         }
         public bool SelectShape(int x, int y, bool isPressCtrl)
         {
-            return SelectShape(_shapes.Find(shape => shape.IsInside(x, y)), isPressCtrl);
+            return SelectShape(_shapes.FindLast(shape => shape.IsInside(x, y)), isPressCtrl);
         }
         public void RemoveSelectedShapes()
         {
-            _arrows.RemoveAll(arrow => arrow.Source.IsSelect || arrow.Target.IsSelect);
+            RemoveArrows(arrow => arrow.Source.IsSelect || arrow.Target.IsSelect);
             _shapes.RemoveAll(shape => shape.IsSelect);
             _orderSelectedShapes.Clear();
             IsUpdateStorage?.Invoke();
@@ -138,7 +138,7 @@
                 {
                     _shapes.Add(shape);
                 }
-                _arrows.RemoveAll(arrow => arrow.Source == group || arrow.Target == group);
+                RemoveArrows(arrow => arrow.Source == group || arrow.Target == group);
             }
 
             _shapes.RemoveAll(shape => groups.Contains(shape));
@@ -208,13 +208,25 @@
         {
             if (_orderSelectedShapes.Count == 2)
             {
-                var find_arrows = _arrows.RemoveAll(a => a.Source == _orderSelectedShapes[0] && a.Target == _orderSelectedShapes[1]);
+                var find_arrows = RemoveArrows(a => a.Source == _orderSelectedShapes[0] && a.Target == _orderSelectedShapes[1]);
 
                 if (find_arrows == 0)
                 {
-                    _arrows.RemoveAll(a => a.Source == _orderSelectedShapes[1] && a.Target == _orderSelectedShapes[0]);
+                    RemoveArrows(a => a.Source == _orderSelectedShapes[1] && a.Target == _orderSelectedShapes[0]);
                 }
+
             }
+        }
+        private int RemoveArrows(Predicate<Arrow> predicate)
+        {
+            return _arrows.RemoveAll(arrow =>
+            {
+                if (!predicate(arrow))
+                    return false;
+
+                arrow.Dispose();
+                return true;
+            });
         }
         private List<Shape> _orderSelectedShapes = new();
         private List<Arrow> _arrows;

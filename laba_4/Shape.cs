@@ -11,6 +11,7 @@ namespace laba_3._1
         protected int PosX;
         public virtual Color ShapeColor { get; set; } = Color.Black;
         protected int PosY;
+        public event Action<int, int>? Moved;
         virtual public void ChangeSelect(bool isSelect)
         {
             IsSelect = isSelect;
@@ -25,6 +26,7 @@ namespace laba_3._1
         {
             PosX += dx;
             PosY += dy;
+            Moved?.Invoke(dx, dy);
         }
         public bool CanMove(int dx, int dy, RectangleF workArea)
         {

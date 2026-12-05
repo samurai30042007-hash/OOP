@@ -6,14 +6,19 @@ using System.Text;
 
 namespace laba_3._1
 {
-    public class Arrow
+    public class Arrow : IDisposable
     {
-        public Shape Source { get; private set; }
-        public Shape Target { get; private set; }
+        public Shape Source {  get; private set; }
+        public Shape Target {  get; private set; }
         public Arrow(Shape source, Shape target)
         {
             Source = source;
+            source.Moved += MoveTarget;
             Target = target;
+        }
+        private void MoveTarget(int dx, int dy)
+        {
+            Target.Move(dx, dy);
         }
         public void Draw(Graphics g)
         {
@@ -26,7 +31,10 @@ namespace laba_3._1
                 PointF targetCenter = new PointF(Target.Bounds.Left + Target.Bounds.Width / 2, Target.Bounds.Top + Target.Bounds.Height / 2);
                 g.DrawLine(arrowPen, sourceCenter, targetCenter);
             }
-            
+        }
+        public void Dispose()
+        {
+            Source.Moved -= MoveTarget;
         }
     }
 }
