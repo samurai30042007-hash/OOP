@@ -262,12 +262,13 @@ namespace laba_3._1
             { "RECTANGLE", new FabricRectangle() },
             { "TRIANGLE", new FabricTriangle() }
             });
-            _storage.IsSelectChange += ChangeSelectedStatus;
-            _storage.IsUpdateStorage += UpdateTreeView;
-            UpdateTreeView();
+            
             Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
             _storage = new Storage(_deserelisator.Deserialize(), _rigestry1, new List<Arrow>());
+            _storage.IsSelectChange += ChangeSelectedStatus;
+            _storage.IsUpdateStorage += UpdateTreeView;
             Invalidate();
+            UpdateTreeView();
         }
     }
 }
