@@ -52,6 +52,7 @@
         }
         public void MoveSelectedShapes(int dx, int dy, RectangleF workArea)
         {
+            HashSet<Shape> movedShape = new();
             bool canMove = true;
             foreach (var shape in _shapes)
             {
@@ -70,7 +71,7 @@
                 {
                     if (shape.IsSelect)
                     {
-                        shape.Move(dx, dy);
+                        shape.Move(dx, dy, movedShape);
                     }
                 }
             }
@@ -228,6 +229,7 @@
                 return true;
             });
         }
+        
         private List<Shape> _orderSelectedShapes = new();
         private List<Arrow> _arrows;
         private List<Shape> _shapes;

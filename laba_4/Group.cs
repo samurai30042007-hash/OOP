@@ -53,12 +53,13 @@ namespace laba_3._1
                 return new RectangleF(minX, minY, maxX - minX, maxY - minY);
             }
         }
-        public override void Move(int dx, int dy)
+        public override void Move(int dx, int dy, HashSet<Shape> movedShapes)
         {
             foreach (var shape in _shapes)
             {
-                shape.Move(dx, dy);
+                shape.Move(dx, dy, movedShapes);
             }
+            OnMoved (dx, dy, movedShapes);
         }
         public override void Resize(int delta)
         {

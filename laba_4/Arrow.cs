@@ -16,9 +16,9 @@ namespace laba_3._1
             source.Moved += MoveTarget;
             Target = target;
         }
-        private void MoveTarget(int dx, int dy)
+        private void MoveTarget(int dx, int dy, HashSet<Shape> movedShapes)
         {
-            Target.Move(dx, dy);
+            Target.Move(dx, dy, movedShapes);
         }
         public void Draw(Graphics g)
         {

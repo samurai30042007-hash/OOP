@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace laba_3._1
+﻿namespace laba_3._1
 {
     public abstract class Shape
     {
@@ -11,7 +7,7 @@ namespace laba_3._1
         protected int PosX;
         public virtual Color ShapeColor { get; set; } = Color.Black;
         protected int PosY;
-        public event Action<int, int>? Moved;
+        public event Action<int, int, HashSet<Shape>>? Moved;
         virtual public void ChangeSelect(bool isSelect)
         {
             IsSelect = isSelect;
@@ -22,11 +18,14 @@ namespace laba_3._1
         }
         abstract public bool IsInside(int x, int y);
         abstract public void Draw(Graphics graphics);
-        virtual public void Move (int dx, int dy)
+        virtual public void Move(int dx, int dy, HashSet<Shape> movedShapes)
         {
+            if (!movedShapes.Add(this))
+                return;
+
             PosX += dx;
             PosY += dy;
-            Moved?.Invoke(dx, dy);
+            Moved?.Invoke(dx, dy, movedShapes);
         }
         public bool CanMove(int dx, int dy, RectangleF workArea)
         {
@@ -48,7 +47,7 @@ namespace laba_3._1
             {
                 throw;
             }
-            
+
         }
         public virtual object Clone()
         {
@@ -59,6 +58,10 @@ namespace laba_3._1
         public virtual bool HaveI(Shape shape)
         {
             return this == shape;
+        }
+        protected void OnMoved(int dx, int dy, HashSet<Shape> movedShapes   )
+        {
+            Moved?.Invoke(dx, dy, movedShapes);
         }
     }
 }
