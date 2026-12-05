@@ -138,6 +138,12 @@ namespace laba_3._1
                         Invalidate();
                         break;
                     }
+                case Keys.R:
+                    {
+                        _storage.DeleteArrow();
+                        Invalidate();
+                        break;
+                    }
 
 
             }

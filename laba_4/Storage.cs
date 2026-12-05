@@ -34,7 +34,9 @@
         }
         public void RemoveSelectedShapes()
         {
+            _arrows.RemoveAll(arrow => arrow.Source.IsSelect || arrow.Target.IsSelect);
             _shapes.RemoveAll(shape => shape.IsSelect);
+            _orderSelectedShapes.Clear();
             IsUpdateStorage?.Invoke();
         }
         public void DrawAll(Graphics graphics)
@@ -136,6 +138,7 @@
                 {
                     _shapes.Add(shape);
                 }
+                _arrows.RemoveAll(arrow => arrow.Source == group || arrow.Target == group);
             }
 
             _shapes.RemoveAll(shape => groups.Contains(shape));
@@ -165,20 +168,21 @@
             }
             if (shape1 is not null)
             {
-            Shape isShapeFound = MyContain(shape1) ?? throw new InvalidOperationException("Shape not found in storage.");
-            shape1.ChangeSelect();
-            if (shape1.IsSelect)
-            {
-                _orderSelectedShapes.Add(shape1);
-            }
-            else
-            {
-                _orderSelectedShapes.Remove(shape1);
-            }
+                Shape isShapeFound = MyContain(shape1) ?? throw new InvalidOperationException("Shape not found in storage.");
+                isShapeFound.ChangeSelect();
+                if (isShapeFound.IsSelect)
+                {
+                    _orderSelectedShapes.Add(isShapeFound);
+                }
+                else
+                {
+                    _orderSelectedShapes.Remove(isShapeFound);
+                }
 
-            IsSelectChange?.Invoke();
+                IsSelectChange?.Invoke();
                 return true;
             }
+            IsSelectChange?.Invoke();
             return false;
         }
         private Shape? MyContain(Shape shape)
@@ -198,6 +202,18 @@
             {
                 Arrow arrow = new Arrow(_orderSelectedShapes[0], _orderSelectedShapes[1]);
                 _arrows.Add(arrow);
+            }
+        }
+        public void DeleteArrow()
+        {
+            if (_orderSelectedShapes.Count == 2)
+            {
+                var find_arrows = _arrows.RemoveAll(a => a.Source == _orderSelectedShapes[0] && a.Target == _orderSelectedShapes[1]);
+
+                if (find_arrows == 0)
+                {
+                    _arrows.RemoveAll(a => a.Source == _orderSelectedShapes[1] && a.Target == _orderSelectedShapes[0]);
+                }
             }
         }
         private List<Shape> _orderSelectedShapes = new();
