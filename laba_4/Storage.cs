@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Security.Permissions;
-using System.Text;
-
-namespace laba_3._1
+﻿namespace laba_3._1
 {
     public class Storage
     {
@@ -24,49 +19,18 @@ namespace laba_3._1
             _arrows = new(arrows);
 
         }
-        
+
         public void AddShape(string[] choosenShapeOptions, RectangleF workArea)
         {
             Shape? shape = _rigestry.CreateShape(choosenShapeOptions);
-            
-            if(shape is not null && workArea.Contains(shape!.Bounds))
+
+            if (shape is not null && workArea.Contains(shape!.Bounds))
                 _shapes.Add(shape);
             IsUpdateStorage?.Invoke();
         }
         public bool SelectShape(int x, int y, bool isPressCtrl)
         {
-            bool isShapeFound = false;
-            if (!isPressCtrl)
-            {
-                foreach (var shape in _shapes)
-                {
-                    shape.ChangeSelect(false);
-                    _orderSelectedShapes.Remove(shape);
-                }
-            }
-            for (int i = _shapes.Count - 1; i >= 0; i--)
-            {
-                var shape = _shapes[i];
-
-                if (shape.IsInside(x, y))
-                {
-                    isShapeFound = true;
-                    shape.ChangeSelect();
-                    if (shape.IsSelect)
-                    {
-                        _orderSelectedShapes.Add(shape);
-                    }
-                    else
-                    {
-                        _orderSelectedShapes.Remove(shape);
-                    }
-                    break;
-                }
-                
-            }
-            IsSelectChange?.Invoke();
-
-            return isShapeFound;
+            return SelectShape(_shapes.Find(shape => shape.IsInside(x, y)), isPressCtrl);
         }
         public void RemoveSelectedShapes()
         {
@@ -82,7 +46,7 @@ namespace laba_3._1
             foreach (var arrow in _arrows)
             {
                 arrow.Draw(graphics);
-            }   
+            }
         }
         public void MoveSelectedShapes(int dx, int dy, RectangleF workArea)
         {
@@ -94,7 +58,7 @@ namespace laba_3._1
                     canMove = false;
                     break;
                 }
-                
+
             }
             if (canMove)
             {
@@ -154,6 +118,8 @@ namespace laba_3._1
                 }
                 group.ChangeSelect(true);
                 _shapes.RemoveAll(shape => shape.IsSelect);
+                _orderSelectedShapes.Clear();
+                _orderSelectedShapes.Add(group);
                 _shapes.Add(group);
                 IsUpdateStorage?.Invoke();
             }
@@ -165,6 +131,7 @@ namespace laba_3._1
             foreach (var group in groups)
             {
                 group.ChangeSelect(false);
+                _orderSelectedShapes.Remove(group);
                 foreach (var shape in group.Shapes)
                 {
                     _shapes.Add(shape);
@@ -186,10 +153,33 @@ namespace laba_3._1
             return serializedData;
         }
 
-        public bool SelectShape(Shape shape, bool isPressCtrl)
+        public bool SelectShape(Shape? shape1, bool isPressCtrl)
         {
-            Shape isShapeFound = MyContain(shape) ?? throw new InvalidOperationException("Shape not found in storage.");
-            return SelectShape((int)(isShapeFound.Bounds.Left + isShapeFound.Bounds.Width / 2), (int)(isShapeFound.Bounds.Top + isShapeFound.Bounds.Height / 2), isPressCtrl);
+            if (!isPressCtrl)
+            {
+                foreach (var shape in _shapes)
+                {
+                    shape.ChangeSelect(false);
+                    _orderSelectedShapes.Remove(shape);
+                }
+            }
+            if (shape1 is not null)
+            {
+            Shape isShapeFound = MyContain(shape1) ?? throw new InvalidOperationException("Shape not found in storage.");
+            shape1.ChangeSelect();
+            if (shape1.IsSelect)
+            {
+                _orderSelectedShapes.Add(shape1);
+            }
+            else
+            {
+                _orderSelectedShapes.Remove(shape1);
+            }
+
+            IsSelectChange?.Invoke();
+                return true;
+            }
+            return false;
         }
         private Shape? MyContain(Shape shape)
         {
@@ -200,11 +190,11 @@ namespace laba_3._1
                     return s;
                 }
             }
-            return null;   
+            return null;
         }
         public void CreateArrow()
         {
-            if (_orderSelectedShapes.Count == 2)
+            if (_orderSelectedShapes.Count == 2 && !_arrows.Any(a => a.Source == _orderSelectedShapes[0] && a.Target == _orderSelectedShapes[1]))
             {
                 Arrow arrow = new Arrow(_orderSelectedShapes[0], _orderSelectedShapes[1]);
                 _arrows.Add(arrow);
@@ -212,6 +202,6 @@ namespace laba_3._1
         }
         private List<Shape> _orderSelectedShapes = new();
         private List<Arrow> _arrows;
-        private List<Shape> _shapes;    
+        private List<Shape> _shapes;
     }
 }

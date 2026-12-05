@@ -65,16 +65,16 @@ namespace laba_3._1
         {
             switch (e.KeyCode)
             {
-                case Keys.Left:
+                case Keys.A:
                     _storage.MoveSelectedShapes(-MoveStep, 0, workArea);
                     break;
-                case Keys.Right:
+                case Keys.D:
                     _storage.MoveSelectedShapes(MoveStep, 0, workArea);
                     break;
-                case Keys.Up:
+                case Keys.W:
                     _storage.MoveSelectedShapes(0, -MoveStep, workArea);
                     break;
-                case Keys.Down:
+                case Keys.S:
                     _storage.MoveSelectedShapes(0, MoveStep, workArea);
                     break;
                 case Keys.Delete:
@@ -132,7 +132,7 @@ namespace laba_3._1
                         Invalidate();
                         break;
                     }
-                case Keys.A:
+                case Keys.F:
                     {
                         _storage.CreateArrow();
                         Invalidate();
