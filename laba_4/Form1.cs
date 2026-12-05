@@ -234,7 +234,7 @@ namespace laba_3._1
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
-                File.WriteAllText(dialog.FileName, Deserelisator.Serialize(_storage.Shapes.ToList()));
+                File.WriteAllText(dialog.FileName, Deserelisator.Serialize(_storage.Shapes, _storage.Arrows));
             }
         }
 
@@ -249,26 +249,38 @@ namespace laba_3._1
 
         private void загрузитьToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            string? shapesData = LoadShapesFromFile();
-            if (shapesData == null)
+            try
             {
-                MessageBox.Show("Файл не выбран или не удалось загрузить данные.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                string? shapesData = LoadShapesFromFile();
+                if (shapesData == null)
+                    return;
+
+                Rigestry registry = new(new Dictionary<string, IFabric>
+                {
+                    { "CIRCLE", new FabricCircle() },
+                    { "RECTANGLE", new FabricRectangle() },
+                    { "TRIANGLE", new FabricTriangle() }
+                });
+
+                Deserelisator deserializer = new(shapesData, registry);
+                var (shapes, arrows) = deserializer.Deserialize();
+                Storage newStorage = new(shapes, registry, arrows);
+
+                _storage.IsSelectChange -= ChangeSelectedStatus;
+                _storage.IsUpdateStorage -= UpdateTreeView;
+                foreach (var arrow in _storage.Arrows)
+                    arrow.Dispose();
+
+                _storage = newStorage;
+                _storage.IsSelectChange += ChangeSelectedStatus;
+                _storage.IsUpdateStorage += UpdateTreeView;
+                UpdateTreeView();
             }
-            _storage.IsSelectChange -= ChangeSelectedStatus;
-            _storage.IsUpdateStorage -= UpdateTreeView;
-            Rigestry _rigestry1 = new(new Dictionary<string, IFabric>{
-            { "CIRCLE", new FabricCircle() },
-            { "RECTANGLE", new FabricRectangle() },
-            { "TRIANGLE", new FabricTriangle() }
-            });
-            
-            Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
-            _storage = new Storage(_deserelisator.Deserialize(), _rigestry1, new List<Arrow>());
-            _storage.IsSelectChange += ChangeSelectedStatus;
-            _storage.IsUpdateStorage += UpdateTreeView;
-            Invalidate();
-            UpdateTreeView();
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Не удалось загрузить файл: {ex.Message}",
+                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

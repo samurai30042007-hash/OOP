@@ -129,12 +129,14 @@ namespace laba_3._1
             get { return _shapes; }
         }
 
-        public override string Serialize()
+        public override string Serialize(Dictionary<Shape, int> shapeIds)
         {
-            string serializedGroup = $"GROUP {_shapes.Count}" + "\r\n";
+            int id = shapeIds.Count + 1;
+            shapeIds.Add(this, id);
+            string serializedGroup = $"{id} GROUP {_shapes.Count}" + "\r\n";
             foreach (var shape in _shapes)
             {
-                serializedGroup += shape.Serialize();
+                serializedGroup += shape.Serialize(shapeIds);
             }
             return serializedGroup;
         }

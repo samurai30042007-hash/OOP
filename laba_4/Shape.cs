@@ -53,7 +53,7 @@
         {
             return this.MemberwiseClone();
         }
-        public abstract string Serialize();
+        public abstract string Serialize(Dictionary<Shape, int> shapeIds);
         public abstract void WriteToTreeView(TreeNode parent);
         public virtual bool HaveI(Shape shape)
         {

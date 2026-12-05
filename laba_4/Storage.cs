@@ -5,6 +5,7 @@
         public event Action? IsSelectChange;
         public event Action? IsUpdateStorage;
         public IReadOnlyList<Shape> Shapes => _shapes.AsReadOnly();
+        public IReadOnlyList<Arrow> Arrows => _arrows.AsReadOnly();
         Rigestry _rigestry;
         public Storage(Rigestry rigestry)
         {

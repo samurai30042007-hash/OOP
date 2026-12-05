@@ -12,92 +12,83 @@ namespace laba_3._1
 
         public Deserelisator(string text, Rigestry registry)
         {
-            _lines = text.Split("\r\n");
+            _lines = text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             _rigestry = registry;
         }
-        public List<Shape> Deserialize()
+
+        public (List<Shape> Shapes, List<Arrow> Arrows) Deserialize()
         {
+            Dictionary<int, Shape> shapesById = new();
             List<Shape> shapes = new();
-            int count = int.TryParse(_lines[0], out count) ? count : throw new InvalidOperationException("Invalid file format");
+            List<Arrow> arrows = new();
+            int count = int.Parse(_lines[0]);
 
             for (int i = 0; i < count; i++)
             {
-                string[] line = _lines[_currentLineIndex].Split(' ');
-                _currentLineIndex++;
-                if (line[0] == "GROUP")
-                {
-                    int groupCount = int.TryParse(line[1], out groupCount) ? groupCount : throw new InvalidOperationException("Invalid file format");
-                    var groupShapes = DeserializeGroup(groupCount);
-                    Group group = new Group();
-                    foreach (var shape in groupShapes)
-                    {
-                        group.AddShape(shape);
-                    }
-                    shapes.Add(group);
-                }
-                else
-                {
-                    Shape? shape = _rigestry.CreateShape(line);
-                    if (shape != null)
-                    {
-                        shape.ShapeColor = Color.FromArgb(int.Parse(line[^1]));
-                        shapes.Add(shape);
-                    }
-                }
+                shapes.Add(DeserializeShape(shapesById));
             }
 
-            return shapes;
-        }
-        private List<Shape> DeserializeGroup(int count)
-        {
-            List<Shape> shapes = new();
-            for (int i = 0; i < count; i++)
+            int arrowCount = int.Parse(_lines[_currentLineIndex++]);
+            for (int i = 0; i < arrowCount; i++)
             {
-                string[] line = _lines[_currentLineIndex].Split(' ');
-                _currentLineIndex++;
-                if (line[0] == "GROUP")
+                string[] line = _lines[_currentLineIndex++].Split(' ');
+                Shape source = shapesById[int.Parse(line[1])];
+                int targetCount = int.Parse(line[2]);
+                Shape target = shapesById[int.Parse(line[3])];
+
+                Arrow arrow = new(source, target);
+                for (int j = 1; j < targetCount; j++)
                 {
-                    int groupCount = int.TryParse(line[1], out groupCount) ? groupCount : throw new InvalidOperationException("Invalid file format");
-                    var groupShapes = DeserializeGroup(groupCount);
-                    Group group = new Group();
-                    foreach (var shape in groupShapes)
-                    {
-                        group.AddShape(shape);
-                    }
-                    shapes.Add(group);
+                    arrow.AddTargetGroup((Group)shapesById[int.Parse(line[j + 3])]);
                 }
-                else
-                {
-                    Shape? shape = _rigestry.CreateShape(line);
-                    if (shape != null)
-                    {
-                        shape.ShapeColor = Color.FromArgb(int.Parse(line[^1]));
-                        shapes.Add(shape);
-                    }
-                }
+                arrows.Add(arrow);
             }
-            return shapes;
+
+            return (shapes, arrows);
         }
-        static public string Serialize(List<Shape> shapes)
+
+        private Shape DeserializeShape(Dictionary<int, Shape> shapesById)
         {
-            string serializedData = shapes.Count.ToString() + "\r\n";
+            string[] line = _lines[_currentLineIndex++].Split(' ');
+            int id = int.Parse(line[0]);
+            line = line[1..];
+
+            if (line[0] == "GROUP")
+            {
+                Group group = new();
+                shapesById.Add(id, group);
+                int count = int.Parse(line[1]);
+                for (int i = 0; i < count; i++)
+                {
+                    group.AddShape(DeserializeShape(shapesById));
+                }
+                return group;
+            }
+
+            Shape shape = _rigestry.CreateShape(line)
+                ?? throw new InvalidOperationException("Invalid shape type");
+            shape.ShapeColor = Color.FromArgb(int.Parse(line[^1]));
+            shapesById.Add(id, shape);
+            return shape;
+        }
+
+        public static string Serialize(IReadOnlyList<Shape> shapes, IReadOnlyList<Arrow> arrows)
+        {
+            Dictionary<Shape, int> shapeIds = new();
+            string serializedData = shapes.Count + "\r\n";
 
             foreach (var shape in shapes)
             {
-                serializedData += shape.Serialize();
+                serializedData += shape.Serialize(shapeIds);
+            }
+
+            serializedData += arrows.Count + "\r\n";
+            foreach (var arrow in arrows)
+            {
+                serializedData += arrow.Serialize(shapeIds);
             }
 
             return serializedData;
         }
     }
 }
-    /*
-    3
-    CIRCLE 100 100 25 -16777216
-    GROUP 2
-    RECTANGLE 150 150 50 30 -65536
-    GROUP 1
-    TRIANGLE 200 200 40 -16776961
-    CIRCLE 300 300 25 -16777216
-     
-     */

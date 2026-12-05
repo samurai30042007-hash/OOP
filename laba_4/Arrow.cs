@@ -46,6 +46,11 @@ namespace laba_3._1
                 g.DrawLine(arrowPen, sourceCenter, targetCenter);
             }
         }
+        public string Serialize(Dictionary<Shape, int> shapeIds)
+        {
+            string targetIds = string.Join(" ", _targets.Select(target => shapeIds[target]));
+            return $"ARROW {shapeIds[Source]} {_targets.Count} {targetIds}" + "\r\n";
+        }
         public void Dispose()
         {
             Source.Moved -= MoveTarget;

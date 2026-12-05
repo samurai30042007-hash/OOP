@@ -74,9 +74,11 @@ namespace laba_3._1
             }
             Radius += delta;
         }
-        public override string Serialize()
+        public override string Serialize(Dictionary<Shape, int> shapeIds)
         {
-            return $"CIRCLE {Radius} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
+            int id = shapeIds.Count + 1;
+            shapeIds.Add(this, id);
+            return $"{id} CIRCLE {Radius} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
         }
 
         public override void WriteToTreeView(TreeNode parent)
@@ -149,9 +151,11 @@ namespace laba_3._1
             Width += delta;
             Height += delta;
         }
-        public override string Serialize()
+        public override string Serialize(Dictionary<Shape, int> shapeIds)
         {
-            return $"RECTANGLE {Width} {Height} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
+            int id = shapeIds.Count + 1;
+            shapeIds.Add(this, id);
+            return $"{id} RECTANGLE {Width} {Height} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
         }
 
         public override void WriteToTreeView(TreeNode parent)
@@ -238,9 +242,11 @@ namespace laba_3._1
             }
             lenght += delta;
         }
-        public override string Serialize()
+        public override string Serialize(Dictionary<Shape, int> shapeIds)
         {
-            return $"TRIANGLE {lenght} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
+            int id = shapeIds.Count + 1;
+            shapeIds.Add(this, id);
+            return $"{id} TRIANGLE {lenght} {PosX} {PosY} {ShapeColor.ToArgb()}" + "\r\n";
         }
         public override void WriteToTreeView(TreeNode parent)
         {
