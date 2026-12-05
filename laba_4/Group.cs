@@ -55,6 +55,8 @@ namespace laba_3._1
         }
         public override void Move(int dx, int dy, HashSet<Shape> movedShapes)
         {
+            if (!movedShapes.Add(this))
+                return;
             foreach (var shape in _shapes)
             {
                 shape.Move(dx, dy, movedShapes);

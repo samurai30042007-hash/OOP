@@ -53,26 +53,48 @@
         public void MoveSelectedShapes(int dx, int dy, RectangleF workArea)
         {
             HashSet<Shape> movedShape = new();
-            bool canMove = true;
+            HashSet<Shape> connectedShape = new();
             foreach (var shape in _shapes)
+            
             {
-                if (shape.IsSelect && (shape.CanMove(dx, dy, workArea) == false))
+                if (shape.IsSelect)
                 {
-                    canMove = false;
-                    break;
+                    FindConnectedShapes(shape, connectedShape);
+                }
+            }
+            foreach (var shape in connectedShape)
+            {
+                if (!shape.CanMove(dx, dy, workArea))
+                {
+                    return;
                 }
 
             }
-            if (canMove)
+
+            foreach (var shape in _shapes)
             {
-
-
-                foreach (var shape in _shapes)
+                if (shape.IsSelect)
                 {
-                    if (shape.IsSelect)
-                    {
-                        shape.Move(dx, dy, movedShape);
-                    }
+                    shape.Move(dx, dy, movedShape);
+                }
+            }
+        }
+        private void FindConnectedShapes(Shape shape, HashSet<Shape> connectedShapes)
+        {
+            if (!connectedShapes.Add(shape))
+                return;
+            if (shape is Group group)
+            {
+                foreach (var child in group.Shapes)
+                {
+                    FindConnectedShapes(child, connectedShapes);
+                }
+            }
+            foreach (var arrow in _arrows)
+            {
+                if (arrow.Source == shape)
+                {
+                    FindConnectedShapes(arrow.EffencyTarget, connectedShapes);
                 }
             }
         }
@@ -117,6 +139,7 @@
                 Group group = new();
                 foreach (var shape in selectedShapes)
                 {
+                    _arrows.Find(a => a.Target == shape)?.Target = group; 
                     group.AddShape(shape);
                 }
                 group.ChangeSelect(true);
@@ -134,6 +157,17 @@
             foreach (var group in groups)
             {
                 group.ChangeSelect(false);
+                _arrows.FindAll(a =>
+                {
+                    if (a.EffencyTarget == group)
+                    {
+                        a.RemoveLast();
+                        return true;
+                    }
+                    return false;
+                });
+                
+                
                 _orderSelectedShapes.Remove(group);
                 foreach (var shape in group.Shapes)
                 {
@@ -229,7 +263,6 @@
                 return true;
             });
         }
-        
         private List<Shape> _orderSelectedShapes = new();
         private List<Arrow> _arrows;
         private List<Shape> _shapes;

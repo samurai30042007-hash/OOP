@@ -9,16 +9,33 @@ namespace laba_3._1
     public class Arrow : IDisposable
     {
         public Shape Source {  get; private set; }
-        public Shape Target {  get; private set; }
+        private List<Shape> _targets = new();
+
+        public Shape Target
+        {
+            get => _targets[0];
+            set
+            {
+                _targets.Add(value);
+            }
+        }
+        public Shape EffencyTarget
+        {
+            get => _targets[^1];
+        }
+        public void RemoveLast()
+        {
+            _targets.RemoveAt(_targets.Count - 1);
+        }
         public Arrow(Shape source, Shape target)
         {
             Source = source;
             source.Moved += MoveTarget;
-            Target = target;
+            _targets.Add(target);
         }
         private void MoveTarget(int dx, int dy, HashSet<Shape> movedShapes)
         {
-            Target.Move(dx, dy, movedShapes);
+            _targets[^1].Move(dx, dy, movedShapes);
         }
         public void Draw(Graphics g)
         {
@@ -28,7 +45,7 @@ namespace laba_3._1
                 arrowPen.CustomEndCap = bigArrow;
 
                 PointF sourceCenter = new PointF(Source.Bounds.Left + Source.Bounds.Width / 2, Source.Bounds.Top + Source.Bounds.Height / 2);
-                PointF targetCenter = new PointF(Target.Bounds.Left + Target.Bounds.Width / 2, Target.Bounds.Top + Target.Bounds.Height / 2);
+                PointF targetCenter = new PointF(_targets[0].Bounds.Left + _targets[0].Bounds.Width / 2, _targets[0].Bounds.Top + _targets[0].Bounds.Height / 2);
                 g.DrawLine(arrowPen, sourceCenter, targetCenter);
             }
         }
