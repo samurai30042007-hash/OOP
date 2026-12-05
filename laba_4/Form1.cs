@@ -202,14 +202,27 @@ namespace laba_3._1
         {
             foreach (TreeNode node in treeView1.Nodes[0].Nodes)
             {
-                if (node.Tag is Shape shape)
+                if (node.Tag is Shape)
                 {
-                    shape.ChangeColorTreeView(node);
+                    UpdateNodeSelection(node);
                 }
             }
             Invalidate();
         }
+        private void UpdateNodeSelection(TreeNode node)
+        {
+            if (node.Tag is Shape shape)
+            {
+                node.BackColor = shape.IsSelect
+                    ? Color.LightBlue
+                    : treeView1.BackColor;
+            }
 
+            foreach (TreeNode child in node.Nodes)
+            {
+                UpdateNodeSelection(child);
+            }
+        }
         private void CToolStripMenuItem_Click(object sender, EventArgs e)
         {
             using SaveFileDialog dialog = new();
