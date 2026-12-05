@@ -78,6 +78,17 @@ namespace laba_3._1
             }
             return shapes;
         }
+        static public string Serialize(List<Shape> shapes)
+        {
+            string serializedData = shapes.Count.ToString() + "\r\n";
+
+            foreach (var shape in shapes)
+            {
+                serializedData += shape.Serialize();
+            }
+
+            return serializedData;
+        }
     }
 }
     /*

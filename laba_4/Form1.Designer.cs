@@ -34,13 +34,14 @@
             тРЕУГОЛЬНИКToolStripMenuItem = new ToolStripMenuItem();
             загрузитьToolStripMenuItem = new ToolStripMenuItem();
             treeView1 = new TreeView();
+            загрузитьToolStripMenuItem1 = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { кРУГToolStripMenuItem, пРЯМОУГОЛЬНИКToolStripMenuItem, тРЕУГОЛЬНИКToolStripMenuItem, загрузитьToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { кРУГToolStripMenuItem, пРЯМОУГОЛЬНИКToolStripMenuItem, тРЕУГОЛЬНИКToolStripMenuItem, загрузитьToolStripMenuItem, загрузитьToolStripMenuItem1 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 28);
@@ -84,6 +85,13 @@
             treeView1.TabIndex = 1;
             treeView1.NodeMouseClick += treeView1_NodeMouseClick;
             // 
+            // загрузитьToolStripMenuItem1
+            // 
+            загрузитьToolStripMenuItem1.Name = "загрузитьToolStripMenuItem1";
+            загрузитьToolStripMenuItem1.Size = new Size(91, 24);
+            загрузитьToolStripMenuItem1.Text = "Загрузить";
+            загрузитьToolStripMenuItem1.Click += загрузитьToolStripMenuItem1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -113,5 +121,6 @@
         private ToolStripMenuItem тРЕУГОЛЬНИКToolStripMenuItem;
         private TreeView treeView1;
         private ToolStripMenuItem загрузитьToolStripMenuItem;
+        private ToolStripMenuItem загрузитьToolStripMenuItem1;
     }
 }

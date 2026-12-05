@@ -21,7 +21,8 @@ namespace laba_3._1
         }
         public void RemoveLast()
         {
-            _targets.RemoveAt(_targets.Count - 1);
+            if (_targets.Count > 1)
+                _targets.RemoveAt(_targets.Count - 1);
         }
         public Arrow(Shape source, Shape target)
         {

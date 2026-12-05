@@ -26,17 +26,7 @@ namespace laba_3._1
             { "RECTANGLE", new FabricRectangle() },
             { "TRIANGLE", new FabricTriangle() }
             });
-            string? shapesData = LoadShapesFromFile();
-            if (shapesData is null)
-            {
-                _storage = new Storage(_rigestry1);
-            }
-            else
-            {
-                Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
-                _storage = new Storage(_deserelisator.Deserialize(), _rigestry1, new List<Arrow>());
-                Invalidate();
-            }
+            _storage = new Storage(_rigestry1);
             _storage.IsSelectChange += ChangeSelectedStatus;
             _storage.IsUpdateStorage += UpdateTreeView;
             UpdateTreeView();
@@ -244,7 +234,7 @@ namespace laba_3._1
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
-                File.WriteAllText(dialog.FileName, _storage.Serialize());
+                File.WriteAllText(dialog.FileName, Deserelisator.Serialize(_storage.Shapes.ToList()));
             }
         }
 
@@ -255,6 +245,29 @@ namespace laba_3._1
                 _storage.SelectShape(selectedShape, Control.ModifierKeys == Keys.Control);
                 Invalidate();
             }
+        }
+
+        private void загрузитьToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            string? shapesData = LoadShapesFromFile();
+            if (shapesData == null)
+            {
+                MessageBox.Show("Файл не выбран или не удалось загрузить данные.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            _storage.IsSelectChange -= ChangeSelectedStatus;
+            _storage.IsUpdateStorage -= UpdateTreeView;
+            Rigestry _rigestry1 = new(new Dictionary<string, IFabric>{
+            { "CIRCLE", new FabricCircle() },
+            { "RECTANGLE", new FabricRectangle() },
+            { "TRIANGLE", new FabricTriangle() }
+            });
+            _storage.IsSelectChange += ChangeSelectedStatus;
+            _storage.IsUpdateStorage += UpdateTreeView;
+            UpdateTreeView();
+            Deserelisator _deserelisator = new Deserelisator(shapesData, _rigestry1);
+            _storage = new Storage(_deserelisator.Deserialize(), _rigestry1, new List<Arrow>());
+            Invalidate();
         }
     }
 }
