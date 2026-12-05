@@ -94,7 +94,7 @@
             {
                 if (arrow.Source == shape)
                 {
-                    FindConnectedShapes(arrow.EffencyTarget, connectedShapes);
+                    FindConnectedShapes(arrow.EffectiveTarget, connectedShapes);
                 }
             }
         }
@@ -139,7 +139,14 @@
                 Group group = new();
                 foreach (var shape in selectedShapes)
                 {
-                    _arrows.Find(a => a.Target == shape)?.Target = group; 
+                    _arrows.FindAll(a => {
+                        if (a.EffectiveTarget == shape)
+                        {
+                            a.AddTargetGroup(group);
+                            return true;
+                        }
+                        return false;
+                    }); 
                     group.AddShape(shape);
                 }
                 group.ChangeSelect(true);
@@ -157,23 +164,19 @@
             foreach (var group in groups)
             {
                 group.ChangeSelect(false);
-                _arrows.FindAll(a =>
-                {
-                    if (a.EffencyTarget == group)
-                    {
-                        a.RemoveLast();
-                        return true;
-                    }
-                    return false;
-                });
-                
-                
                 _orderSelectedShapes.Remove(group);
                 foreach (var shape in group.Shapes)
                 {
                     _shapes.Add(shape);
                 }
                 RemoveArrows(arrow => arrow.Source == group || arrow.Target == group);
+                foreach (var a in _arrows)
+                {
+                    if (a.EffectiveTarget == group)
+                    {
+                        a.RemoveLast();
+                    }
+                }
             }
 
             _shapes.RemoveAll(shape => groups.Contains(shape));

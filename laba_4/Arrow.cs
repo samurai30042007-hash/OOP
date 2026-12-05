@@ -11,17 +11,13 @@ namespace laba_3._1
         public Shape Source {  get; private set; }
         private List<Shape> _targets = new();
 
-        public Shape Target
+        public Shape Target => _targets[0];
+
+        public Shape EffectiveTarget => _targets[^1];
+
+        public void AddTargetGroup(Group group)
         {
-            get => _targets[0];
-            set
-            {
-                _targets.Add(value);
-            }
-        }
-        public Shape EffencyTarget
-        {
-            get => _targets[^1];
+            _targets.Add(group);
         }
         public void RemoveLast()
         {
